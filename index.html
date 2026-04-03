@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dindra Chaos 😈</title>
+
+<style>
+body{
+margin:0;
+font-family:sans-serif;
+background:black;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+text-align:center;
+transition:0.5s;
+}
+
+.container{
+z-index:2;
+}
+
+h1{
+font-size:40px;
+color:#facc15;
+}
+
+button{
+margin-top:20px;
+padding:12px 25px;
+border:none;
+border-radius:10px;
+background:#22c55e;
+color:black;
+font-weight:bold;
+cursor:pointer;
+position:relative;
+}
+
+/* MUTER */
+.spin{
+animation:spin 2s linear infinite;
+}
+
+@keyframes spin{
+from{transform:rotate(0deg)}
+to{transform:rotate(360deg)}
+}
+
+/* SHAKE */
+.shake{
+animation:shake 0.1s infinite;
+}
+
+@keyframes shake{
+0%{transform:translate(2px,2px)}
+50%{transform:translate(-2px,-2px)}
+100%{transform:translate(2px,-2px)}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="box">
+<h1 id="judul">🎉 Selamat Ulang Tahun Dindra 🎂</h1>
+
+<p id="text">Klik tombol ini kalau berani 😈</p>
+
+<button id="btn" onclick="mulai()">Boleh Dong Di klik 😁</button>
+</div>
+
+<script>
+
+function mulai(){
+
+let text = document.getElementById("text");
+let body = document.body;
+let btn = document.getElementById("btn");
+let box = document.getElementById("box");
+
+text.innerHTML = "Anak pintar";
+
+// warna random
+setInterval(()=>{
+body.style.background = `hsl(${Math.random()*360},50%,10%)`;
+},300);
+
+// teks random
+let kata = [":)", ":)", "WKWK", "HBD", "HBD", "HBD", "HBD", "HBD"];
+setInterval(()=>{
+text.innerHTML = kata[Math.floor(Math.random()*kata.length)];
+},500);
+
+// tombol kabur
+btn.onmouseover = function(){
+btn.style.position="absolute";
+btn.style.left = Math.random()*90 + "%";
+btn.style.top = Math.random()*90 + "%";
+}
+
+// layar goyang
+box.classList.add("shake");
+
+// muter setelah 3 detik
+setTimeout(()=>{
+document.body.classList.add("spin");
+},3000);
+
+// spam alert 🤣
+setTimeout(()=>{
+setInterval(()=>{
+alert("🎉 SELAMAT ULANG TAHUN DINDRA 😆🎂");
+},4000);
+},5000);
+
+}
+
+</script>
+
+</body>
+</html>
